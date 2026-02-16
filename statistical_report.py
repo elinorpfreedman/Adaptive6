@@ -8,19 +8,17 @@ LOG_FILE = r"apache_log.txt"
 
 reader = ApacheLogReader(LOG_FILE, GEOIP_DB)
 
-# Instantiate metrics
 metrics = [
     CountryMetric(),
     OSMetric(),
     BrowserMetric()
 ]
 
-# Feed entries to metrics
 for entry in reader.read_entries():
     for metric in metrics:
         metric.add_entry(entry)
 
-# Print report
+
 for metric in metrics:
     print(f"{metric.name}:")
     for line in metric.report():
