@@ -1,3 +1,11 @@
+How to Test with a Apache Log File - 
+
+      -Input your mmdb file and your apache text file in the statitical_report.py 
+      -Run the script (I used PowerShell):
+
+            -python .\statistical_report.py
+
+
 HIGH LEVEL DESIGN - 
 
 LogFileReader + Parser
@@ -44,3 +52,5 @@ Trade-offs & Assumptions
       Single file input is assumed for now
 
       Output is console-only for simplicity
+
+      command-line flexibility - right now its manually adding file line in code but this is easily changeable
