@@ -1,0 +1,46 @@
+HIGH LEVEL DESIGN - 
+
+LogFileReader + Parser
+      ↓
+Formatting and calculating
+      ↓
+Report + slight more Formatting
+
+
+Component breakdown
+      LogFileReader - Reads log lines from one file 
+
+      Parser - Parses each line into a structured LogEntry object containing:
+
+      Formatter & Calculator - calculates statistics from parsed LogEntry objects + computes percentages and sorts by frequency.
+
+      Report Generator - Outputs formatted statistics to console 
+
+
+Key Abstractions & Interfaces
+
+      LogEntry: Represents a single log record.
+
+      ApacheLogParser: parsing logic
+
+      ApacheLogReader: yields LogEntry objects.
+
+      Metrics Base: sums the metrics and calculates percentages.
+
+      Statistical Report : Accepts structured data and renders in different formats.
+
+Extensibility
+      Adding multiple files/file batches
+
+      extending metric types very easily
+
+      we can easily extend input/output types (csv,json, html)
+
+Trade-offs & Assumptions
+      Input is mostly well-formed Apache logs
+
+      Lines that cannot be parsed are skipped
+
+      Single file input is assumed for now
+
+      Output is console-only for simplicity
